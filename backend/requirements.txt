@@ -1,0 +1,11 @@
+flask
+langgraph
+langchain
+openai
+anthropic
+huggingface_hub
+python-dotenv
+pydantic
+requests
+crewai
+langchain-openai
