@@ -1,6 +1,8 @@
 flask
-langgraph
-langchain
+# Keep the LangChain integrations on a mutually compatible 0.x stack.
+langgraph==0.6.11
+langchain==0.3.27
+langchain-core==0.3.86
 openai
 anthropic
 huggingface_hub
@@ -8,4 +10,5 @@ python-dotenv
 pydantic
 requests
 crewai
-langchain-openai
+langchain-openai==0.3.35
+langchain-cerebras==0.6.0
