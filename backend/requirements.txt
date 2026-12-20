@@ -11,4 +11,4 @@ pydantic
 requests
 crewai
 langchain-openai==0.3.35
-langchain-cerebras==0.6.0
+langchain-huggingface==0.3.1

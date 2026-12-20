@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_cerebras import ChatCerebras
+from langchain_openai import ChatOpenAI
 
 
 SOCRATIC_TUTOR_PROMPT = (
@@ -41,18 +41,20 @@ SOCRATIC_TUTOR_PROMPT = (
 load_dotenv()
 
 
-def call_cerebras(prompt: str) -> str:
+def call_openai(prompt: str) -> str:
     if not prompt.strip():
         raise ValueError("prompt must not be empty")
 
-    api_key = os.getenv("CEREBRAS_API_KEY")
-    if not api_key:
-        raise ValueError("CEREBRAS_API_KEY is not set")
+    api_token = os.getenv("GROQ_API_TOKEN") or os.getenv("HF_TOKEN")
+    if not api_token:
+        raise ValueError("GROQ_API_TOKEN (or HF_TOKEN) is not set")
 
-    model = ChatCerebras(
-        model=os.getenv("CEREBRAS_MODEL", "llama-3.3-70b"),
-        api_key=api_key,
+    model = ChatOpenAI(
+        base_url="https://api.groq.com/openai/v1",  # swap per provider
+        api_key=api_token,
+        model="openai/gpt-oss-20b",  # TODO: model ID from Groq's docs
         temperature=0.2,
+        max_tokens=1024,
     )
 
     response = model.invoke(
@@ -65,4 +67,4 @@ def call_cerebras(prompt: str) -> str:
 
 
 if __name__ == "__main__":
-    print(call_cerebras("Let's do a case in surgery. The patient is a 45-year-old male presenting with acute abdominal pain."))
+    print(call_openai("Let's do a case in surgery. The patient is a 45-year-old male presenting with acute abdominal pain."))
